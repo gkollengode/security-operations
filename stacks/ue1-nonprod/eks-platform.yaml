@@ -1,0 +1,71 @@
+components:
+  terraform:
+    eks:
+      vars:
+        region: "us-east-1"
+        cluster_name: "ue1-nonprod-eks"
+        vpc_id: "vpc-xxxxxxxx"
+        private_subnet_ids:
+          - "subnet-aaaaaaa"
+          - "subnet-bbbbbbb"
+        cluster_security_group_id: "sg-xxxxxxxx"
+        worker_security_group_ids:
+          - "sg-yyyyyyyy"
+        kubernetes_version: "1.31"
+        tags:
+          env: "ue1-nonprod"
+
+    eks-addons:
+      vars:
+        region: "us-east-1"
+        cluster_name: "ue1-nonprod-eks"
+        cni_version: "v1.18.0-eksbuild.1"
+        coredns_version: "v1.11.1-eksbuild.1"
+        kube_proxy_version: "v1.31.0-eksbuild.1"
+        tags:
+          env: "ue1-nonprod"
+
+    karpenter:
+      vars:
+        region: "us-east-1"
+        cluster_name: "ue1-nonprod-eks"
+        karpenter_version: "v0.32.10"
+        oidc_provider_arn: "arn:aws:iam::123456789012:oidc-provider/oidc.eks.us-east-1.amazonaws.com/id/CHANGE_ME"
+        karpenter_namespace: "karpenter"
+        tags:
+          env: "ue1-nonprod"
+
+    fluxcd:
+      vars:
+        region: "us-east-1"
+        cluster_name: "ue1-nonprod-eks"
+        flux_namespace: "flux-system"
+
+    flux-workloads:
+      vars:
+        region: "us-east-1"
+        cluster_name: "ue1-nonprod-eks"
+        flux_namespace: "flux-system"
+        git_repositories:
+          platform:
+            url: "ssh://git@github.com/example-org/platform-config.git"
+            branch: "main"
+            path: "./clusters/ue1-nonprod"
+          app-team-a:
+            url: "ssh://git@github.com/example-org/app-team-a.git"
+            branch: "main"
+            path: "./clusters/ue1-nonprod"
+          app-team-b:
+            url: "ssh://git@github.com/example-org/app-team-b.git"
+            branch: "develop"
+            path: "./clusters/ue1-nonprod"
+
+    monitoring:
+      vars:
+        region: "us-east-1"
+        cluster_name: "ue1-nonprod-eks"
+        splunk_namespace: "splunk"
+        splunk_hec_url: "https://splunk-hec.example.com:8088"
+        splunk_hec_token: "CHANGE_ME"
+        crowdstrike_namespace: "crowdstrike"
+        crowdstrike_customer_id: "CHANGE_ME"

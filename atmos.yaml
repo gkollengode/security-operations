@@ -1,0 +1,14 @@
+cli:
+  config:
+    logs:
+      level: info
+
+components:
+  terraform:
+    base_path: components/terraform
+
+stacks:
+  base_path: stacks
+
+terraform:
+  binary: terraform
